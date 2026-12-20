@@ -8,7 +8,7 @@ it in one SQLite database and presents it in an interactive research dashboard c
 
 Nigeria · South Africa · Egypt · India · China · Taiwan · Indonesia · Brazil · Mexico · Turkey
 
-**Live app:** _add your Streamlit Community Cloud link here after deploying (see below)_
+**Live app:** [em-intelligence.streamlit.app](https://em-intelligence-pjadfozcuvbagp4uihqgbs.streamlit.app/)
 
 ![FX returns calculator](docs/images/fx_calculator.png)
 
