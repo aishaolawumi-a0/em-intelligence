@@ -1,0 +1,33 @@
+# Refreshes the database every Monday and commits it back to the repository.
+# Streamlit Community Cloud redeploys automatically when the repository changes,
+# so the public dashboard always serves data no more than a week old.
+name: Refresh data
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"     # 05:17 UTC every Monday
+  workflow_dispatch:          # also allows a manual run from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+      - run: python -m src.pipeline
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+      - name: Commit updated database
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/em_intelligence.db
+          git diff --cached --quiet || git commit -m "Data refresh $(date -u +%Y-%m-%d)"
+          git push
